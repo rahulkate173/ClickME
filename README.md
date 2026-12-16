@@ -1,30 +1,42 @@
-# Click Me (and Clicky for Browser) v1
+# ClickME
 
-**Click Me** (featuring **Clicky for Browser**) is an AI-powered multimodal voice assistant designed to automate web navigation and browser interactions hands-free through spoken commands, real-time screen understanding, and intelligent model reasoning.
+AI-powered multimodal voice assistant Chrome extension for hands-free web navigation and browser automation.
 
----
+## System Architecture
 
-## 🏗️ Architecture & Workflow
+![ClickME Browser Extension System Architecture](assests/system_architecture.png)
 
-The system integrates speech processing, visual viewport context, and LLM reasoning to execute web actions:
+- **Browser Client (`apps/extension`)**: Chrome extension (WXT + React side panel, MV3 background service worker, content scripts) handling voice capture/playback, DOM extraction, browser actions, and tab/navigation state.
+- **Cloud Proxy (`apps/server`)**: Backend API proxy protecting API keys and routing chat, agent, transcription token, and TTS requests over HTTPS and WebSocket.
+- **External Services**:
+  - **Speech Recognition**: AssemblyAI or Gradium
+  - **Reasoning & Action Planning**: Gemini or Grok
+  - **Text-to-Speech**: ElevenLabs
 
-![alt text](assests\v1_architecture.png)
+## Workspace Structure
 
-### Core Components
-| Component | Technology / Source | Role & Function |
-| :--- | :--- | :--- |
-| **Voice Model (STT)** | Speech-to-Text Engine | Captures user audio commands and transcribes them into structured text instructions. |
-| **Multimodal Model** | Gemini Flash / Pro | Processes transcribed speech alongside visual window context to reason about next steps. |
-| **Visual Context** | Window Screenshot | Feeds the current browser viewport state to the model for precise UI element detection. |
-| **System Prompt** | Custom Instructions | Defines agent behavior, safety guardrails, output formatting, and tool-calling constraints. |
+```text
+clickme/
+├── apps/
+│   ├── extension/   # Chrome extension (WXT + React sidepanel)
+│   └── server/      # Backend proxy & AI agent server
+└── packages/
+    ├── ai-core/       # LLM providers, prompt builder, intent parser
+    ├── browser-core/  # Tabs, DOM extraction, page observer, URL manager
+    ├── browser-tools/ # Tool registry, executor, validator, action tools
+    ├── messaging/     # Extension message types, router, client
+    ├── shared/        # Shared types, constants, schemas
+    └── voice/         # Audio capture, STT stream, TTS player, session
+```
 
----
+## Setup
 
-## ✨ Key Features
-
-* 🎙️ **Voice-Driven Control:** Issue natural language commands to navigate and interact with web pages without manual input.
-* 🖥️ **Real-Time Screen Understanding:** Analyzes live screenshots of the browser window to locate buttons, forms, and interactive elements.
-* 🤖 **Gemini-Powered Reasoning:** Leverages multimodal capabilities to interpret UI state and determine the correct sequence of browser actions.
-* ⚡ **Modular Design:** Easily extensible system prompts and tool definitions for custom browser automation tasks.
-
----
+1. Copy `.env.example` to `.env` and fill in your provider API keys.
+2. Install workspace dependencies:
+   ```bash
+   pnpm install
+   ```
+3. Run development servers:
+   ```bash
+   pnpm dev
+   ```
