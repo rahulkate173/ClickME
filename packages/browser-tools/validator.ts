@@ -1,3 +1,7 @@
+import { AgentActionSchema, type AgentAction } from '@clickme/shared';
+
 export class ToolValidator {
-  // TODO: Validate tool arguments and permissions before execution
+  validate(action: unknown): AgentAction {
+    return AgentActionSchema.parse(action);
+  }
 }

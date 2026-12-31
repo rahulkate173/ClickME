@@ -1,0 +1,31 @@
+name = "clickme-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+LLM_PROVIDER = "groq"
+GEMINI_MODEL = "gemini-3.5-flash"
+GROQ_MODEL = "qwen/qwen3.8-27b"
+GROK_MODEL = "grok-3-mini"
+STT_PROVIDER = "assemblyai"
+ELEVENLABS_VOICE_ID = "21m00Tcm4TlvDq8ikWAM"
+ELEVENLABS_MODEL_ID = "eleven_flash_v2_5"
+LANGSMITH_TRACING = "false"
+LANGSMITH_PROJECT = "clickme-agent"
+LANGSMITH_ENDPOINT = "https://api.smith.langchain.com"
+# Comma-separated list in production, e.g. "chrome-extension://abcdefghijklmnop"
+# Leave empty in local development to allow any chrome-extension:// or localhost origin.
+ALLOWED_ORIGINS = ""
+RATE_LIMIT_MAX_REQUESTS = "60"
+RATE_LIMIT_WINDOW_MS = "60000"
+
+# Set secrets via Wrangler before deploying:
+#   wrangler secret put GEMINI_API_KEY
+#   wrangler secret put GROQ_API_KEY
+#   wrangler secret put GROK_API_KEY
+#   wrangler secret put LANGSMITH_API_KEY
+#   wrangler secret put ASSEMBLYAI_API_KEY
+#   wrangler secret put GRADIUM_API_KEY
+#   wrangler secret put ELEVENLABS_API_KEY
+#   wrangler secret put PROXY_AUTH_TOKEN

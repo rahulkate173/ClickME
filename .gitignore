@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.output/
+.wxt/
+.wrangler/
+.env
+.env.local
+.dev.vars
+*.tsbuildinfo
