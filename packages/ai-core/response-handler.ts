@@ -1,3 +1,10 @@
+import type { AgentResponse } from '@clickme/shared';
+import { IntentParser } from './intent-parser.js';
+
 export class ResponseHandler {
-  // TODO: Format and dispatch model responses
+  private readonly parser = new IntentParser();
+
+  handle(rawText: string): AgentResponse {
+    return this.parser.parse(rawText);
+  }
 }

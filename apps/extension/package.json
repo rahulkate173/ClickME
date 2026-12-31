@@ -7,6 +7,24 @@
     "dev": "wxt",
     "build": "wxt build",
     "zip": "wxt zip",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "wxt prepare && tsc --noEmit"
+  },
+  "dependencies": {
+    "@clickme/browser-core": "workspace:*",
+    "@clickme/browser-tools": "workspace:*",
+    "@clickme/messaging": "workspace:*",
+    "@clickme/shared": "workspace:*",
+    "@clickme/voice": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.312",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@wxt-dev/module-react": "^1.1.2",
+    "typescript": "^5.7.3",
+    "wxt": "^0.19.29"
   }
 }

@@ -5,6 +5,16 @@
   "scripts": {
     "dev": "pnpm -r --parallel dev",
     "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "dev:worker": "pnpm --filter @clickme/worker dev",
+    "dev:extension": "pnpm --filter @clickme/extension dev",
+    "deploy:worker": "pnpm --filter @clickme/worker deploy"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.312",
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
   }
 }

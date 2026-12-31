@@ -1,0 +1,16 @@
+{
+  "name": "@clickme/browser-core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clickme/shared": "workspace:*"
+  }
+}
